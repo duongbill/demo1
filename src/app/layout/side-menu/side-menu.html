@@ -1,0 +1,20 @@
+<div class="menu-container">
+  <div class="logo-section">
+    <h2 class="logo-title">Menu</h2>
+  </div>
+  
+  <nav class="menu-nav">
+    <ul class="menu-list">
+      <li *ngFor="let item of menuItems" class="menu-item">
+        <a 
+          [routerLink]="item.route" 
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: item.route === '' }"
+          class="menu-link">
+          <span class="menu-icon">{{ item.icon }}</span>
+          <span class="menu-label">{{ item.label }}</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+</div>

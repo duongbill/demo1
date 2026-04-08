@@ -1,0 +1,9 @@
+<div *ngIf="isVisible" class="app-alert" [class]="'alert-' + type">
+  <div class="alert-icon">{{ getIcon() }}</div>
+  <div class="alert-content">
+    <h4 *ngIf="title" class="alert-title">{{ title }}</h4>
+    <p *ngIf="message" class="alert-message">{{ message }}</p>
+    <ng-content></ng-content>
+  </div>
+  <button *ngIf="closeable" class="alert-close" (click)="close()">✕</button>
+</div>

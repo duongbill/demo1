@@ -1,0 +1,106 @@
+<!-- Banner -->
+<div class="banner">
+  <div class="banner-content">
+    <h1>{{ lang.tab1.bannerTitle }}</h1>
+    <p>{{ lang.tab1.bannerSubtitle }}</p>
+  </div>
+</div>
+
+<!-- Header -->
+<header class="header">
+  <div class="header-container">
+    <div class="logo">
+      <h2>{{ lang.headers.tab1 }}</h2>
+    </div>
+    <nav class="auth-nav">
+      <button class="btn btn-back" routerLink="/">{{ lang.buttons.backToHome }}</button>
+    </nav>
+  </div>
+</header>
+
+<!-- Main Content -->
+<main class="main-content">
+  <!-- Reusable Components Demo -->
+  <app-card title="Reusable Components Demo" subtitle="Các components tái sử dụng từ shared" padding="large" shadow="medium">
+    
+    <!-- Button Component Demo -->
+    <div class="demo-section">
+      <h4>Button Component</h4>
+      <div class="demo-content bg-light pt-3 pb-3">
+        <app-button type="primary" (clicked)="showAlert.set(true)">Primary Button</app-button>
+        <app-button type="success">Success Button</app-button>
+        <app-button type="danger">Danger Button</app-button>
+        <app-button type="warning">Warning Button</app-button>
+        <app-button type="info">Info Button</app-button>
+        <app-button type="secondary">Secondary Button</app-button>
+      </div>
+    </div>
+
+    <!-- Alert Component Demo -->
+    <div class="demo-section">
+      <h4>Alert Component</h4>
+      <div class="demo-content">
+        <app-alert type="success" title="Success!" message="This is a success alert" [closeable]="true"></app-alert>
+        <app-alert type="error" title="Error!" message="Something went wrong" [closeable]="true"></app-alert>
+        <app-alert type="warning" title="Warning!" message="Please be careful" [closeable]="true"></app-alert>
+        <app-alert type="info" title="Info!" message="This is an informational message" [closeable]="true"></app-alert>
+      </div>
+    </div>
+
+    <!-- Input Component Demo -->
+    <div class="demo-section">
+      <h4>Input Component</h4>
+      <div class="demo-content">
+        <app-input
+          label="Full Name"
+          placeholder="Enter your full name"
+          [value]="userName()"
+          (valueChange)="userName.set($event)"
+          helperText="Your full name is required"
+          [required]="true">
+        </app-input>
+
+        <app-input
+          label="Email Address"
+          type="email"
+          placeholder="Enter your email"
+          [value]="email()"
+          (valueChange)="email.set($event)"
+          helperText="We'll never share your email">
+        </app-input>
+
+        <app-input
+          label="Password"
+          type="password"
+          placeholder="Enter your password"
+          helperText="At least 8 characters"
+          [required]="true">
+        </app-input>
+      </div>
+    </div>
+
+    <!-- Card Component Demo (Nested) -->
+    <div class="demo-section italic text-lg">
+      <h4>Nested Card Componentđâsdasdasdsss</h4>
+      <div class="demo-content italic text-lg">
+        <app-card title="Inner Card 1" subtitle="This is a nested card" padding="medium" shadow="small">
+          <p>This card is nested inside another card to demonstrate how flexible the Card component is.</p>
+        </app-card>
+      </div>
+    </div>
+
+  </app-card>
+
+  <!-- Quick Reference -->
+  <app-card title="How to Use" subtitle="Quick reference guide" padding="large" shadow="medium" style="margin-top: 30px;">
+    <div class="reference-section">
+      <h4>Import Components</h4>
+      <code>import {{ '{' }} ButtonComponent, CardComponent, AlertComponent, InputComponent {{ '}' }} from '../shared/components';</code>
+    </div>
+    <div class="reference-section">
+      <h4>Add to Imports</h4>
+      <code>imports: [ButtonComponent, CardComponent, AlertComponent, InputComponent]</code>
+    </div>
+  </app-card>
+</main>
+

@@ -1,0 +1,61 @@
+.app-card {
+  @apply bg-white rounded-lg transition-all duration-300;
+}
+
+.card-header {
+  @apply border-b border-gray-200 mb-0;
+}
+
+.card-header .card-title {
+  @apply m-0 mb-2 text-xl font-semibold text-gray-800;
+}
+
+.card-header .card-subtitle {
+  @apply m-0 text-sm text-gray-600;
+}
+
+.card-content {
+  @apply break-words;
+}
+
+/* Padding variations */
+.padding-small {
+  @apply p-4;
+}
+
+.padding-small .card-header {
+  @apply pb-3;
+}
+
+.padding-medium {
+  @apply p-5;
+}
+
+.padding-medium .card-header {
+  @apply pb-4;
+}
+
+.padding-large {
+  @apply p-8;
+}
+
+.padding-large .card-header {
+  @apply pb-5;
+}
+
+/* Shadow variations */
+.shadow-none {
+  @apply shadow-none;
+}
+
+.shadow-small {
+  @apply shadow-sm;
+}
+
+.shadow-medium {
+  @apply shadow-md;
+}
+
+.shadow-large {
+  @apply shadow-xl;
+}

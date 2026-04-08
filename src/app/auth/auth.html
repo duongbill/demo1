@@ -1,0 +1,115 @@
+<!-- Banner -->
+<div class="banner">
+  <div class="banner-content">
+    <h1>{{ isLogin() ? lang.auth.loginTitle : lang.auth.registerTitle }}</h1>
+  </div>
+</div>
+
+<!-- Auth Container -->
+<div class="auth-container">
+  <div class="auth-card">
+    <!-- Message Alert -->
+    <div *ngIf="message" [ngClass]="['message', messageType]">
+      {{ message }}
+    </div>
+    
+    <!-- Login Form -->
+    <form *ngIf="isLogin()" (ngSubmit)="onLogin()" class="auth-form">
+      <h2>{{ lang.auth.loginTitle }}</h2>
+      
+      <div class="form-group">
+        <label>{{ lang.auth.fields.email }}</label>
+        <input 
+          type="email" 
+          [(ngModel)]="loginEmail" 
+          name="loginEmail"
+          placeholder="example@email.com"
+          required
+        />
+      </div>
+      
+      <div class="form-group">
+        <label>{{ lang.auth.fields.password }}</label>
+        <input 
+          type="password" 
+          [(ngModel)]="loginPassword" 
+          name="loginPassword"
+          placeholder="••••••••"
+          required
+        />
+      </div>
+      
+      <button type="submit" class="btn btn-primary">{{ lang.auth.buttons.login }}</button>
+      
+      <p class="toggle-text">
+        {{ lang.auth.noAccount }}
+        <button type="button" class="link-btn" (click)="toggleMode()">
+          {{ lang.auth.toRegister }}
+        </button>
+      </p>
+    </form>
+    
+    <!-- Register Form -->
+    <form *ngIf="!isLogin()" (ngSubmit)="onRegister()" class="auth-form">
+      <h2>{{ lang.auth.registerTitle }}</h2>
+      
+      <div class="form-group">
+        <label>{{ lang.auth.fields.name }}</label>
+        <input 
+          type="text" 
+          [(ngModel)]="registerName" 
+          name="registerName"
+          placeholder="John Doe"
+          required
+        />
+      </div>
+      
+      <div class="form-group">
+        <label>{{ lang.auth.fields.email }}</label>
+        <input 
+          type="email" 
+          [(ngModel)]="registerEmail" 
+          name="registerEmail"
+          placeholder="example@email.com"
+          required
+        />
+      </div>
+      
+      <div class="form-group">
+        <label>{{ lang.auth.fields.password }}</label>
+        <input 
+          type="password" 
+          [(ngModel)]="registerPassword" 
+          name="registerPassword"
+          placeholder="••••••••"
+          required
+        />
+      </div>
+      
+      <div class="form-group">
+        <label>{{ lang.auth.fields.confirmPassword }}</label>
+        <input 
+          type="password" 
+          [(ngModel)]="registerConfirmPassword" 
+          name="registerConfirmPassword"
+          placeholder="••••••••"
+          required
+        />
+      </div>
+      
+      <button type="submit" class="btn btn-primary">{{ lang.auth.buttons.register }}</button>
+      
+      <p class="toggle-text">
+        {{ lang.auth.hasAccount }}
+        <button type="button" class="link-btn" (click)="toggleMode()">
+          {{ lang.auth.toLogin }}
+        </button>
+      </p>
+    </form>
+  </div>
+  
+  <!-- Links to other pages -->
+  <div class="auth-links">
+    <button class="btn btn-secondary" routerLink="/">{{ lang.buttons.backToHome }}</button>
+  </div>
+</div>

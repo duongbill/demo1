@@ -1,0 +1,9 @@
+<button
+  class="app-button"
+  [class]="'btn-' + type"
+  [disabled]="disabled || loading"
+  [class.full-width]="fullWidth"
+  (click)="onClick()">
+  <span *ngIf="loading" class="spinner"></span>
+  <ng-content></ng-content>
+</button>

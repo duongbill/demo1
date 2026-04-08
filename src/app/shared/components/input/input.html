@@ -1,0 +1,28 @@
+<div class="app-input-wrapper">
+  <label *ngIf="label" class="input-label">
+    {{ label }}
+    <span *ngIf="required" class="required">*</span>
+  </label>
+  
+  <div class="input-container" [class.has-error]="error">
+    <input
+      class="app-input"
+      [type]="getInputType()"
+      [value]="value"
+      [placeholder]="placeholder"
+      [disabled]="disabled"
+      [attr.maxlength]="maxLength"
+      (input)="onInputChange($event)">
+    
+    <button
+      *ngIf="type === 'password'"
+      type="button"
+      class="password-toggle"
+      (click)="togglePasswordVisibility()">
+      {{ showPassword ? '👁️' : '👁️‍🗨️' }}
+    </button>
+  </div>
+
+  <p *ngIf="error" class="input-error">{{ error }}</p>
+  <p *ngIf="helperText && !error" class="input-helper">{{ helperText }}</p>
+</div>

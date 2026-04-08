@@ -1,0 +1,51 @@
+.app-input-wrapper {
+  @apply flex flex-col gap-1.5 w-full;
+}
+
+.input-label {
+  @apply text-sm font-medium text-gray-800 flex items-center gap-1;
+}
+
+.input-label .required {
+  @apply text-red-600;
+}
+
+.input-container {
+  @apply relative flex items-center;
+}
+
+.app-input {
+  @apply w-full px-3 py-2.5 border border-gray-300 rounded transition-all duration-200 text-base font-inherit;
+}
+
+.app-input:focus {
+  @apply outline-none border-blue-600 ring-2 ring-blue-100;
+}
+
+.app-input:disabled {
+  @apply bg-gray-100 text-gray-500 cursor-not-allowed;
+}
+
+.input-container.has-error .app-input {
+  @apply border-red-600;
+}
+
+.input-container.has-error .app-input:focus {
+  @apply ring-red-100;
+}
+
+.password-toggle {
+  @apply absolute right-3 bg-none border-none cursor-pointer text-base opacity-60 transition-opacity duration-200 p-1;
+}
+
+.password-toggle:hover {
+  @apply opacity-100;
+}
+
+.input-error {
+  @apply text-sm text-red-600 m-0;
+}
+
+.input-helper {
+  @apply text-sm text-gray-600 m-0;
+}

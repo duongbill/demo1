@@ -1,0 +1,25 @@
+.layout-container {
+  @apply flex min-h-screen w-full overflow-hidden;
+}
+
+.sidebar {
+  @apply w-3/10 min-h-screen bg-gradient-to-br from-purple-500 to-purple-700 shadow-lg overflow-y-auto;
+}
+
+.main-content {
+  @apply w-7/10 min-h-screen overflow-y-auto bg-gray-100;
+}
+
+@media (max-width: 768px) {
+  .layout-container {
+    @apply flex-col;
+  }
+
+  .sidebar {
+    @apply w-full h-auto max-h-48;
+  }
+
+  .main-content {
+    @apply w-full;
+  }
+}

@@ -1,0 +1,47 @@
+.app-button {
+  @apply px-5 py-2.5 border-none rounded gap-2 font-medium text-base cursor-pointer inline-flex items-center transition-all duration-300;
+}
+
+.app-button:disabled {
+  @apply opacity-60 cursor-not-allowed;
+}
+
+.app-button:hover:not(:disabled) {
+  @apply -translate-y-0.5 shadow-lg;
+}
+
+.app-button:active:not(:disabled) {
+  @apply translate-y-0;
+}
+
+.btn-primary {
+  @apply bg-blue-600 text-white hover:bg-blue-700;
+}
+
+.btn-secondary {
+  @apply bg-gray-600 text-white hover:bg-gray-700;
+}
+
+.btn-success {
+  @apply bg-green-600 text-white hover:bg-green-700;
+}
+
+.btn-danger {
+  @apply bg-red-600 text-white hover:bg-red-700;
+}
+
+.btn-warning {
+  @apply bg-amber-600 text-white hover:bg-amber-700;
+}
+
+.btn-info {
+  @apply bg-cyan-600 text-white hover:bg-cyan-700;
+}
+
+.full-width {
+  @apply w-full justify-center;
+}
+
+.spinner {
+  @apply inline-block w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin;
+}

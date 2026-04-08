@@ -1,0 +1,39 @@
+<!-- Banner -->
+<div class="banner">
+  <div class="banner-content">
+    <h1>{{ lang.home.bannerTitle }}</h1>
+    <p>{{ lang.home.bannerSubtitle }}</p>
+  </div>
+</div>
+
+<!-- Header -->
+<header class="header">
+  <div class="header-container">
+    <div class="logo">
+      <h2>{{ title() }}</h2>
+    </div>
+    <div class="user-section">
+      <div *ngIf="!isLoggedIn()" class="auth-buttons">
+        <span class="login-prompt">{{ lang.buttons.login }}</span>
+      </div>
+      <div *ngIf="isLoggedIn()" class="user-info">
+        <span class="user-name">{{ lang.user.welcomePrefix }}{{ userName() }}</span>
+        <button class="btn btn-logout" (click)="logout()">{{ lang.buttons.logout }}</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Main Content -->
+<main class="main-content">
+  <div class="content-wrapper">
+    <h2>Chào mừng bạn đến với ứng dụng</h2>
+    <p>Sử dụng menu bên trái để điều hướng</p>
+  </div>
+<div class="content-container">
+  <h3>{{ lang.home.mainContentTitle }}</h3>
+  <p *ngIf="!isLoggedIn()">{{ lang.home.pleaseLogin }}</p>
+  <p *ngIf="isLoggedIn()">{{ lang.home.loggedInMessage }}</p>
+</div>
+
+</main>
